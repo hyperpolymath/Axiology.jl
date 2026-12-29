@@ -10,7 +10,9 @@ jobs:
   mirror-gitlab:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.GITLAB_MIRROR_ENABLED == 'true'
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.GITLAB_MIRROR_ENABLED == 'true'
+    if: false
     env:
       GITLAB_SSH_KEY: ${{ secrets.GITLAB_SSH_KEY }}
     steps:
@@ -30,7 +32,9 @@ jobs:
   mirror-bitbucket:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.BITBUCKET_MIRROR_ENABLED == 'true'
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.BITBUCKET_MIRROR_ENABLED == 'true'
+    if: false
     env:
       BITBUCKET_SSH_KEY: ${{ secrets.BITBUCKET_SSH_KEY }}
     steps:
@@ -50,7 +54,9 @@ jobs:
   mirror-codeberg:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.CODEBERG_MIRROR_ENABLED == 'true'
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.CODEBERG_MIRROR_ENABLED == 'true'
+    if: false
     env:
       CODEBERG_SSH_KEY: ${{ secrets.CODEBERG_SSH_KEY }}
     steps:
@@ -70,7 +76,9 @@ jobs:
   mirror-sourcehut:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.SOURCEHUT_MIRROR_ENABLED == 'true'
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.SOURCEHUT_MIRROR_ENABLED == 'true'
+    if: false
     env:
       SOURCEHUT_SSH_KEY: ${{ secrets.SOURCEHUT_SSH_KEY }}
     steps:
@@ -90,7 +98,9 @@ jobs:
   mirror-disroot:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.DISROOT_MIRROR_ENABLED == 'true'
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.DISROOT_MIRROR_ENABLED == 'true'
+    if: false
     env:
       DISROOT_SSH_KEY: ${{ secrets.DISROOT_SSH_KEY }}
     steps:
@@ -110,7 +120,9 @@ jobs:
   mirror-gitea:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.GITEA_MIRROR_ENABLED == 'true'
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.GITEA_MIRROR_ENABLED == 'true'
+    if: false
     env:
       GITEA_SSH_KEY: ${{ secrets.GITEA_SSH_KEY }}
     steps:
@@ -130,7 +142,9 @@ jobs:
   mirror-radicle:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.RADICLE_MIRROR_ENABLED == 'true'
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.RADICLE_MIRROR_ENABLED == 'true'
+    if: false
     env:
       RADICLE_KEY: ${{ secrets.RADICLE_KEY }}
     steps:
