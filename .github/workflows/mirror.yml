@@ -10,15 +10,21 @@ jobs:
   mirror-gitlab:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.GITLAB_MIRROR_ENABLED == 'true' && secrets.GITLAB_SSH_KEY != ''
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.GITLAB_MIRROR_ENABLED == 'true'
+    if: false
+    env:
+      GITLAB_SSH_KEY: ${{ secrets.GITLAB_SSH_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        if: env.GITLAB_SSH_KEY != ''
         with:
           ssh-private-key: ${{ secrets.GITLAB_SSH_KEY }}
       - name: Mirror to GitLab
+        if: env.GITLAB_SSH_KEY != ''
         run: |
           ssh-keyscan -t ed25519 gitlab.com >> ~/.ssh/known_hosts
           git remote add gitlab git@gitlab.com:${{ vars.GITLAB_ORG || vars.MIRROR_ORG || github.repository_owner }}/${{ github.event.repository.name }}.git || true
@@ -26,15 +32,21 @@ jobs:
   mirror-bitbucket:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.BITBUCKET_MIRROR_ENABLED == 'true' && secrets.BITBUCKET_SSH_KEY != ''
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.BITBUCKET_MIRROR_ENABLED == 'true'
+    if: false
+    env:
+      BITBUCKET_SSH_KEY: ${{ secrets.BITBUCKET_SSH_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        if: env.BITBUCKET_SSH_KEY != ''
         with:
           ssh-private-key: ${{ secrets.BITBUCKET_SSH_KEY }}
       - name: Mirror to Bitbucket
+        if: env.BITBUCKET_SSH_KEY != ''
         run: |
           ssh-keyscan -t ed25519 bitbucket.org >> ~/.ssh/known_hosts
           git remote add bitbucket git@bitbucket.org:${{ vars.BITBUCKET_ORG || vars.MIRROR_ORG || github.repository_owner }}/${{ github.event.repository.name }}.git || true
@@ -42,15 +54,21 @@ jobs:
   mirror-codeberg:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.CODEBERG_MIRROR_ENABLED == 'true' && secrets.CODEBERG_SSH_KEY != ''
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.CODEBERG_MIRROR_ENABLED == 'true'
+    if: false
+    env:
+      CODEBERG_SSH_KEY: ${{ secrets.CODEBERG_SSH_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        if: env.CODEBERG_SSH_KEY != ''
         with:
           ssh-private-key: ${{ secrets.CODEBERG_SSH_KEY }}
       - name: Mirror to Codeberg
+        if: env.CODEBERG_SSH_KEY != ''
         run: |
           ssh-keyscan -t ed25519 codeberg.org >> ~/.ssh/known_hosts
           git remote add codeberg git@codeberg.org:${{ vars.CODEBERG_ORG || vars.MIRROR_ORG || github.repository_owner }}/${{ github.event.repository.name }}.git || true
@@ -58,15 +76,21 @@ jobs:
   mirror-sourcehut:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.SOURCEHUT_MIRROR_ENABLED == 'true' && secrets.SOURCEHUT_SSH_KEY != ''
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.SOURCEHUT_MIRROR_ENABLED == 'true'
+    if: false
+    env:
+      SOURCEHUT_SSH_KEY: ${{ secrets.SOURCEHUT_SSH_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        if: env.SOURCEHUT_SSH_KEY != ''
         with:
           ssh-private-key: ${{ secrets.SOURCEHUT_SSH_KEY }}
       - name: Mirror to SourceHut
+        if: env.SOURCEHUT_SSH_KEY != ''
         run: |
           ssh-keyscan -t ed25519 git.sr.ht >> ~/.ssh/known_hosts
           git remote add sourcehut git@git.sr.ht:~${{ vars.SOURCEHUT_ORG || vars.MIRROR_ORG || github.repository_owner }}/${{ github.event.repository.name }} || true
@@ -74,15 +98,21 @@ jobs:
   mirror-disroot:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.DISROOT_MIRROR_ENABLED == 'true' && secrets.DISROOT_SSH_KEY != ''
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.DISROOT_MIRROR_ENABLED == 'true'
+    if: false
+    env:
+      DISROOT_SSH_KEY: ${{ secrets.DISROOT_SSH_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        if: env.DISROOT_SSH_KEY != ''
         with:
           ssh-private-key: ${{ secrets.DISROOT_SSH_KEY }}
       - name: Mirror to Disroot
+        if: env.DISROOT_SSH_KEY != ''
         run: |
           ssh-keyscan -t ed25519 git.disroot.org >> ~/.ssh/known_hosts
           git remote add disroot git@git.disroot.org:${{ vars.DISROOT_ORG || vars.MIRROR_ORG || github.repository_owner }}/${{ github.event.repository.name }}.git || true
@@ -90,15 +120,21 @@ jobs:
   mirror-gitea:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.GITEA_MIRROR_ENABLED == 'true' && secrets.GITEA_SSH_KEY != ''
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.GITEA_MIRROR_ENABLED == 'true'
+    if: false
+    env:
+      GITEA_SSH_KEY: ${{ secrets.GITEA_SSH_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        if: env.GITEA_SSH_KEY != ''
         with:
           ssh-private-key: ${{ secrets.GITEA_SSH_KEY }}
       - name: Mirror to Gitea
+        if: env.GITEA_SSH_KEY != ''
         run: |
           ssh-keyscan -t ed25519 ${{ vars.GITEA_HOST }} >> ~/.ssh/known_hosts
           git remote add gitea git@${{ vars.GITEA_HOST }}:${{ vars.GITEA_ORG || vars.MIRROR_ORG || github.repository_owner }}/${{ github.event.repository.name }}.git || true
@@ -106,21 +142,28 @@ jobs:
   mirror-radicle:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: vars.RADICLE_MIRROR_ENABLED == 'true' && secrets.RADICLE_KEY != ''
+    # Switched off on purpose: this job pushes the code to another hosting site.
+    # To turn it on, put back: if: vars.RADICLE_MIRROR_ENABLED == 'true'
+    if: false
+    env:
+      RADICLE_KEY: ${{ secrets.RADICLE_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Setup Rust
+        if: env.RADICLE_KEY != ''
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
         with:
           toolchain: stable
       - name: Install Radicle
+        if: env.RADICLE_KEY != ''
         run: |
           # Install via cargo (safer than curl|sh)
           cargo install radicle-cli --locked
           echo "$HOME/.cargo/bin" >> $GITHUB_PATH
       - name: Mirror to Radicle
+        if: env.RADICLE_KEY != ''
         run: |
           echo "${{ secrets.RADICLE_KEY }}" > ~/.radicle/keys/radicle
           chmod 600 ~/.radicle/keys/radicle
